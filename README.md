@@ -1,4 +1,4 @@
-# Skills
+# Agent Skills
 
 Agent skills by [Cihan Tamyıldırım](https://github.com/ctamyildirim), for Claude Code and other agents that read `SKILL.md`.
 
@@ -9,7 +9,7 @@ Agent skills by [Cihan Tamyıldırım](https://github.com/ctamyildirim), for Cla
 ## Install
 
 ```bash
-npx skills add ctamyildirim/skills --skill rag-ready-docs
+npx skills add ctamyildirim/agent-skills --skill rag-ready-docs
 ```
 
 Leave out `--skill` to choose from the whole list.
