@@ -129,6 +129,11 @@ number, or pad a short complete answer. If the user names an embedding model or 
 limit, pass it with `--max-tokens`. Overlap is unnecessary, because no
 idea crosses a boundary.
 
+**Start with what the document is.** Make the first chunk a short one that says what
+the document covers and who it is for, naming the product or subject. It answers broad
+questions ("what is NovaPOS?") that no detailed chunk matches. Two or three sentences
+are enough; do not summarise the whole document.
+
 **Relations are written down.** Search finds single chunks, not the link between them.
 If people will compare A and B, or ask how many options exist, write a chunk that
 answers that directly. An overview names the items and how they differ, and leaves
@@ -137,7 +142,8 @@ error codes, get a chunk each, however short.
 
 **Structures stay whole.** Keep a table, code block or numbered procedure in one
 chunk. Use Markdown tables, not HTML, and flatten merged or nested cells so each row
-makes sense alone. Before a table, write one or two sentences saying what it covers
+makes sense alone. Leave no cell empty: write "none", "not applicable" or "not
+specified", whichever is true, because a gap can be read as any of them. Before a table, write one or two sentences saying what it covers
 and naming its main terms, because rows of numbers match few questions. If one must be split, split tables by
 row group and repeat the header; split procedures by phase, and state in each part
 what must already be done.

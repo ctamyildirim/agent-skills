@@ -84,6 +84,15 @@ class ChunksTest(unittest.TestCase):
         self.assertIn("without a header row", result.stderr)
         self.assertIn("nearly the same", result.stderr)
 
+    def test_empty_table_cells(self):
+        def table(*rows):
+            return self.check("# T\n<!-- chunk: a -->\n## A\nAcme plans.\n\n| | Pro |\n|---|---|\n"
+                              + "\n".join(rows) + "\n").stderr
+        for row in ("| 4G | |", "| | yes |", "| 4G |   |", "|| yes |"):
+            self.assertIn("empty table cell", table("| Wi-Fi | yes |", row), row)
+        # An empty corner in the header and an escaped pipe are fine.
+        self.assertNotIn("empty table cell", table("| Wi-Fi | yes |", r"| a \| b | none |"))
+
     def test_questions(self):
         self.write("doc.questions.jsonl",
                    '{"question": "can I send it back", "chunks": ["doc#missing"]}\n')

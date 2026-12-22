@@ -94,4 +94,5 @@ ChunkLint (static checks on chunks from any splitter).
 - Context across a corpus and inside one document: [Beyond Chunk-Then-Embed](https://arxiv.org/abs/2602.16974)
 - Where RAG systems fail: [Seven Failure Points](https://arxiv.org/abs/2401.05856)
 - Turkish embedding models: [TR-MTEB](https://aclanthology.org/2025.findings-emnlp.471/)
+- Opening chunk and empty table cells: adapted from GitBook's [ai-readiness](https://skills.sh/gitbookio/docs-skills/ai-readiness) checks
 - Tools: [chunking_evaluation](https://github.com/brandonstarxel/chunking_evaluation), [Docling](https://github.com/docling-project/docling), [Chonkie](https://github.com/feyninc/chonkie), [ChunkLint](https://github.com/prabhath004/chunkLint)

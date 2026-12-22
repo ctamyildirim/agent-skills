@@ -148,6 +148,19 @@ def check(title, chunks, errors, max_tokens):
         rows = re.findall(r"(?m)^\s*\|.*\|\s*$", prose)
         if len(rows) > 1 and not any(re.fullmatch(r"[\s|:-]+", r) for r in rows):
             warnings.append((where, f"{c['id']}: table rows without a header row"))
+        in_body = False
+        for line in prose.splitlines():
+            if not line.strip().startswith("|"):
+                in_body = False
+            elif re.fullmatch(r"[\s|:-]+", line) and "-" in line:
+                in_body = True
+            elif in_body:
+                cells = re.split(r"(?<!\\)\|", line.strip())[1:]
+                if len(cells) > 1 and not cells[-1].strip():
+                    cells.pop()  # after the closing pipe
+                if any(not cell.strip() for cell in cells):
+                    warnings.append((where, f"{c['id']}: empty table cell; say none, not applicable or not specified"))
+                    break
     words = [set(re.findall(r"\w+", c["text"].casefold())) for c in chunks]
     for i, c in enumerate(chunks):
         for j in range(i):
